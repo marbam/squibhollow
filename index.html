@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Squib Hollow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="frame">
+        <canvas id="game" width="1632" height="1392" aria-label="Squib Hollow game"></canvas>
+
+        <section class="panel" id="title">
+            <h1>Squib Hollow</h1>
+            <p class="tag">Four hedgerow neighbours. One firework night. Last one standing.</p>
+            <h2>Play as</h2>
+            <div class="options chars" id="chars"></div>
+            <p class="note" id="char-note"></p>
+            <div class="pair">
+                <div><h2>Rivals</h2><div class="options" id="levels"></div></div>
+                <div><h2>Match</h2><div class="options" id="targets"></div></div>
+            </div>
+            <h2>Arena</h2>
+            <div class="options" id="arenas"></div>
+            <p class="note" id="arena-note"></p>
+            <div class="actions">
+                <button type="button" class="main" id="start">Start</button>
+                <button type="button" id="how">How to play</button>
+                <button type="button" id="sound"></button>
+                <button type="button" id="music"></button>
+            </div>
+        </section>
+
+        <section class="panel" id="help" hidden>
+            <h2>How to play</h2>
+            <p>Plant squibs to burst crates, find what's inside, and catch your three rivals in the sparks. Sparks run in four directions and set off any squib they touch. Crates and pick-ups block them. After two minutes, or sooner once only two are left, the hedge closes in.</p>
+            <p class="keys"><kbd>Arrows</kbd> or <kbd>WASD</kbd> move, <kbd>Space</kbd> plant, <kbd>Shift</kbd> or <kbd>X</kbd> bug skill,<br><kbd>P</kbd> pause, <kbd>M</kbd> sound, <kbd>N</kbd> music. A gamepad works too.</p>
+            <h2>In the crates</h2>
+            <div class="guide" id="items"></div>
+            <h2>Bugs to ride</h2>
+            <p class="note">A bug also takes one hit for you, then scarpers.</p>
+            <div class="guide" id="bugs"></div>
+            <div class="actions"><button type="button" class="main" id="back">Back</button></div>
+        </section>
+
+        <section class="panel small" id="paused" hidden>
+            <h2>Paused</h2>
+            <div class="actions">
+                <button type="button" class="main" id="resume">Carry on</button>
+                <button type="button" id="quit">Leave the match</button>
+            </div>
+        </section>
+
+        <section class="panel small" id="result" hidden>
+            <h2></h2>
+            <div class="scores"></div>
+            <p class="detail"></p>
+            <div class="actions"><button type="button" class="main" id="next">Next round</button></div>
+        </section>
+    </main>
+
+    <!-- Plain scripts (no modules) so the game works when index.html is opened straight from disk. -->
+    <script src="js/util.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/sim.js"></script>
+    <script src="js/bot.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/art.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
